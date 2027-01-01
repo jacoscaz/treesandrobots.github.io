@@ -1,0 +1,17 @@
+{% comment %}
+  Renders links to the archive pages of the given tags. Tags without an
+  archive page (a stub in /writings/ using the "tag" layout) are skipped,
+  so that no link ever points to a missing page.
+  Usage: {% include tag-links.html tags=page.tags %}
+{% endcomment %}
+{% assign tag_pages = site.pages | where: "layout", "tag" | sort: "tag" %}
+{% capture tag_links %}
+  {% for tag_page in tag_pages %}
+    {% if include.tags contains tag_page.tag %}
+      <li><a href="{{ tag_page.url | prepend: site.baseurl | prepend: site.url }}">{{ tag_page.tag }}</a>{% if include.counts %} ({{ site.tags[tag_page.tag] | where_exp: "post", "post.hidden != true" | size }}){% endif %}</li>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% if tag_links contains "<li>" %}
+<ul class="tag-list">{{ tag_links }}</ul>
+{% endif %}

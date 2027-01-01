@@ -1,0 +1,21 @@
+{% comment %}
+  Renders a list of posts, skipping hidden ones.
+  Usage: {% include post-list.html posts=site.posts %}
+{% endcomment %}
+{% assign visible_posts = include.posts | where_exp: "post", "post.hidden != true" %}
+<div class="post-list">
+{% if visible_posts.size == 0 %}
+  <h2>There are no posts yet. I'll get around to write some, promise.</h2>
+{% else %}
+  {% for post in visible_posts %}
+    <article class="post-list-item">
+      <div class="post-list-item-date">
+        <time>{{ post.date | date: "%Y-%m-%d" }}</time>
+      </div>
+      <h2 class="post-list-item-title">
+        <a href="{{ post.url | prepend: site.baseurl | prepend: site.url }}">{{ post.title }}</a>
+      </h2>
+    </article>
+  {% endfor %}
+{% endif %}
+</div>

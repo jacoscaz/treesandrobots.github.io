@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.name }}{% endif %}">
+  {% if page.description %}
+  <meta property="og:description" content="{{ page.description }}">
+  <meta name="description" property="description" content="{{ page.description }}"> 
+  {% else %}
+  <meta property="og:description" content="{{ site.description }}">
+  <meta name="description" property="description" content="{{ site.description }}"> 
+  {% endif %}
+  <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend:site.url }}">
+  <title>{% if page.title %}{{ page.title }}{% else %}{{ site.name }}{% endif %}</title>
+  <link rel="stylesheet" href="{{ "/style.css" | prepend: site.baseurl }}?{{site.time | date: '%s'}}">
+  <link rel="canonical" href="{{ page.url | prepend: site.baseurl | prepend:site.url }}">
+  {% if page.feed %}
+  <link rel="alternate" type="application/rss+xml" title="{{ page.title }}" href="{{ page.feed | prepend: site.baseurl | prepend: site.url }}">
+  {% endif %}
+  {% if page.links %}
+  {% for link in page.links %}
+    <link href="{{ link.href | prepend: site.baseurl | prepend: site.url }}"
+      {% if link.rel %} rel="{{ link.rel }}" {% endif %}
+      {% if link.alternate %} alternate="{{ link.alternate }}" {% endif %}
+      {% if link.type %} type="{{ link.type }}" {% endif %}
+      >
+  {% endfor %}
+  {% endif %}
+  </head>
+  <body>
+    <div id="page">
+  <div id="sidebar">
+    <header class="masthead">        
+      <h1 class="masthead-title">
+        <a href="{{ site.baseurl | prepend: site.url }}">{{ site.name }}</a>
+      </h1>
+      <p class="by">by Jacopo Scazzosi</p>
+      <nav class="masthead-nav">
+        <ul>
+        {% for nav in site.nav %}
+        <li>
+          <a href="{{ nav.href | prepend: site.baseurl | prepend: site.url }}"
+            {% if page.url == nav.href or nav.layouts contains page.layout %}class="active"{%endif%}
+          >{{ nav.name }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+      </nav>
+    </header>
+  </div>
+  <div id="content">
+    <main>
+    {{ content }}
+    </main>
+  </div>
+  </div>
+</body>
+</html>

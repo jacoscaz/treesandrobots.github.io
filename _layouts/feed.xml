@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+{% comment %}
+  RSS feed of writings. With page.tag set, only posts with that tag.
+  With page.feed_collection set, the documents of that collection instead.
+{% endcomment %}
+{% if page.feed_collection %}
+  {% assign feed_posts = site[page.feed_collection] | reverse %}
+  {% assign feed_title = site.name | append: " - " | append: page.feed_title %}
+  {% assign feed_link = page.url | replace: ".xml", ".html" | prepend: site.baseurl | prepend: site.url %}
+{% elsif page.tag %}
+  {% assign feed_posts = site.tags[page.tag] %}
+  {% assign feed_title = site.name | append: " - Writings: " | append: page.tag %}
+  {% assign feed_link = page.url | replace: ".xml", ".html" | prepend: site.baseurl | prepend: site.url %}
+{% else %}
+  {% assign feed_posts = site.posts %}
+  {% assign feed_title = site.name | append: " - Writings" %}
+  {% assign feed_link = site.baseurl | prepend: site.url %}
+{% endif %}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+	<channel>
+		<title>{{ feed_title | xml_escape }}</title>
+		<link>{{ feed_link }}</link>
+    <description>Trees and Robots is a blog about programming and life in general written by Jacopo Scazzosi</description>
+		<atom:link href="{{ page.url | prepend:site.baseurl | prepend:site.url }}" rel="self" type="application/rss+xml" />
+		{% for post in feed_posts %}
+		{% if post.hidden != true %}
+		<item>
+			<title>{{ post.title | xml_escape }}</title>
+			<description>
+				{{ post.content | xml_escape }}
+			</description>
+			<pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
+			<link>{{ post.url | prepend:site.baseurl | prepend:site.url }}</link>
+			<guid isPermaLink="true">{{ post.url | prepend:site.baseurl | prepend:site.url }}</guid>
+			<author>jacopo@scazzosi.com (Jacopo Scazzosi)</author>
+		</item>
+		{% endif %}
+		{% endfor %}
+	</channel>
+</rss>

@@ -1,0 +1,7 @@
+---
+title: 'Micro: archive'
+permalink: /micro/archive.html
+feed: /micro.xml
+---
+{% assign micro_posts = site.micro | reverse %}
+{% include post-list.html posts=micro_posts %}

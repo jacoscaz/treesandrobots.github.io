@@ -1,0 +1,5 @@
+{% comment %}
+  Link to the page's RSS feed (page.feed), rendered only if that feed exists.
+{% endcomment %}
+{% assign feed_page = site.pages | where: "url", page.feed | first %}
+{% if feed_page %}<a class="page-title-feed" href="{{ page.feed | prepend: site.baseurl | prepend: site.url }}" type="application/rss+xml" rel="alternate">rss</a>{% endif %}

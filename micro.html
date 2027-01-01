@@ -1,0 +1,25 @@
+---
+title: 'Microblog'
+permalink: /micro.html
+feed: /micro.xml
+---
+{% comment %}
+  The 20 most recent micro posts, in full. Older ones are in the archive.
+{% endcomment %}
+{% assign micro_posts = site.micro | where_exp: "post", "post.hidden != true" | reverse %}
+<div class="micro-list">
+{% for post in micro_posts limit: 20 %}
+  <article class="micro-list-item">
+    <h2 class="micro-list-item-title">
+      <a href="{{ post.url | prepend: site.baseurl | prepend: site.url }}">{{ post.title }}</a>
+    </h2>
+    <div class="post-date">
+      <time>{{ post.date | date: "%Y-%m-%d" }}</time>
+    </div>
+    {{ post.content }}
+  </article>
+{% endfor %}
+</div>
+<p class="micro-archive-link">
+  <a href="{{ "/micro/archive.html" | prepend: site.baseurl | prepend: site.url }}">All micro posts &rarr;</a>
+</p>

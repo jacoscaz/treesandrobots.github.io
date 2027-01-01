@@ -1,0 +1,63 @@
+
+# Basic
+name:               "Trees and Robots"
+description:        "A blog about programming and life in general written by @jacoscaz"
+
+# URL
+url:                "https://treesandrobots.com"
+baseurl:            ""
+permalink:          /:year/:month/:title.html
+
+# Navigation
+nav:
+  - name:           "Home"
+    href:           "/"
+  - name:           "Writings"
+    href:           "/writings.html"
+    layouts:        ["post", "tag"]
+  - name:           "Microblog"
+    href:           "/micro.html"
+  - name:           "Now"
+    href:           "/now.html"
+  - name:           "About"
+    href:           "/about.html"
+  - name:           "Things"
+    href:           "/things.html"
+
+# Sass
+sass:
+  style:            :compressed
+
+
+collections:
+  # Short-form posts. Same permalink pattern as regular posts, so that
+  # moving a post between _posts and _micro does not change its URL.
+  micro:
+    output: true
+    permalink: /:year/:month/:title.html
+
+# Scopes
+defaults:
+  -
+    scope:
+      path:         ""
+      type:         "pages"
+    values:
+      layout:       "page"
+  -
+    scope:
+      path:         ""
+      type:         "posts"
+    values:
+      layout:       "post"
+  -
+    scope:
+      path:         ""
+      type:         "micro"
+    values:
+      layout:       "micro"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  parse_block_html: false

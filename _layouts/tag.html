@@ -1,0 +1,12 @@
+---
+layout: default
+---
+
+<h1 class="page-title">
+  <a href="{{ "/writings.html" | prepend: site.baseurl | prepend: site.url }}">Writings</a>: {{ page.tag }}{% include feed-link.html %}
+</h1>
+
+{{ content }}
+
+{% assign tag_posts = site.tags[page.tag] %}
+{% include post-list.html posts=tag_posts %}
